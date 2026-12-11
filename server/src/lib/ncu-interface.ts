@@ -8,7 +8,7 @@ import { Config } from "@ncu-courses/shared/config";
 export namespace NCUInterface {
 
   export async function updateDatabase() {
-    const visited = Db.getAllKeys();
+    const visited = new Set<number>(); // Db.getAllKeys();
 
     for (let w of Config.NCU.weekdays) {
       for (let c of Config.NCU.clocks) {
